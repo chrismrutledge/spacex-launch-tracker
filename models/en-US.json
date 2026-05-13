@@ -1,0 +1,123 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "spacex tracker",
+      "intents": [
+        {
+          "name": "NextLaunchIntent",
+          "slots": [],
+          "samples": [
+            "what is the next launch",
+            "when is the next launch",
+            "next launch",
+            "what's next",
+            "when does spacex launch next",
+            "next spacex launch",
+            "tell me about the next launch",
+            "what's the next spacex launch",
+            "when is the next spacex launch"
+          ]
+        },
+        {
+          "name": "UpcomingLaunchesIntent",
+          "slots": [],
+          "samples": [
+            "upcoming launches",
+            "list upcoming launches",
+            "what launches are coming up",
+            "launch schedule",
+            "show me the schedule",
+            "what's on the schedule",
+            "list all launches",
+            "tell me about upcoming launches",
+            "what are the upcoming launches",
+            "show launches"
+          ]
+        },
+        {
+          "name": "SetNotificationIntent",
+          "slots": [
+            {
+              "name": "notifyTime",
+              "type": "AMAZON.DURATION",
+              "samples": [
+                "for {notifyTime} before",
+                "{notifyTime} before",
+                "{notifyTime} before launches",
+                "to {notifyTime} before",
+                "{notifyTime}"
+              ]
+            }
+          ],
+          "samples": [
+            "set notifications",
+            "set notifications for {notifyTime} before",
+            "notify me {notifyTime} before",
+            "alert me {notifyTime} before launches",
+            "set alerts for {notifyTime} before",
+            "set reminder for {notifyTime} before",
+            "remind me {notifyTime} before each launch",
+            "notify me {notifyTime} before launches",
+            "set notification to {notifyTime} before",
+            "change notifications to {notifyTime} before",
+            "update notifications to {notifyTime}",
+            "set launch alerts",
+            "enable notifications",
+            "turn on notifications",
+            "set a reminder"
+          ]
+        },
+        {
+          "name": "CheckNotificationIntent",
+          "slots": [],
+          "samples": [
+            "check my notifications",
+            "what are my notification settings",
+            "notification settings",
+            "what's my alert setting",
+            "am I getting notifications",
+            "check notifications",
+            "show my settings",
+            "are notifications on"
+          ]
+        },
+        {
+          "name": "DisableNotificationIntent",
+          "slots": [],
+          "samples": [
+            "stop notifications",
+            "turn off notifications",
+            "disable notifications",
+            "cancel notifications",
+            "no more notifications",
+            "stop alerts",
+            "turn off alerts",
+            "disable alerts",
+            "remove notifications"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}

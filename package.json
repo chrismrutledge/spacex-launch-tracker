@@ -1,0 +1,28 @@
+{
+  "name": "spacex-launch-tracker",
+  "version": "1.0.0",
+  "description": "Alexa Skill that tracks SpaceX launches and sends notifications to Echo devices",
+  "main": "lambda/index.js",
+  "scripts": {
+    "deploy": "sam build && sam deploy --guided",
+    "build": "sam build",
+    "local-skill": "sam local invoke AlexaSkillFunction --event events/skill-event.json",
+    "local-scheduled": "sam local invoke ScheduledFunction --event events/scheduled-event.json",
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.39.0",
+    "ask-sdk": "^2.14.0",
+    "axios": "^1.7.0",
+    "cheerio": "^1.0.0",
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0"
+  },
+  "devDependencies": {
+    "ask-sdk-local-debug": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

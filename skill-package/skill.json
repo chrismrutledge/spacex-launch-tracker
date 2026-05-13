@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "summary": "Track SpaceX launches and get notifications before liftoff",
+          "examplePhrases": [
+            "Alexa, open SpaceX Tracker",
+            "Alexa, ask SpaceX Tracker what is the next launch",
+            "Alexa, ask SpaceX Tracker to set notifications for one hour before"
+          ],
+          "keywords": [
+            "spacex",
+            "rocket",
+            "launch",
+            "space",
+            "falcon",
+            "starship",
+            "notification",
+            "tracker"
+          ],
+          "name": "SpaceX Launch Tracker",
+          "description": "Stay up to date with SpaceX launches! Ask about the next launch, view the full schedule, and set configurable notifications on your Echo devices to alert you before each launch. Data sourced from Launch Library 2 and spacex.com."
+        }
+      },
+      "isAvailableWorldwide": true,
+      "testingInstructions": "Open the skill by saying 'Alexa, open SpaceX Tracker'. Then ask about launches or set notifications.",
+      "category": "KNOWLEDGE_AND_TRIVIA"
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:SpaceXLaunchTracker"
+        },
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [
+      {
+        "name": "alexa::alerts:reminders:skill:readwrite"
+      }
+    ],
+    "events": {
+      "publications": [
+        {
+          "eventName": "AMAZON.MessageAlert.Activated"
+        }
+      ],
+      "endpoint": {
+        "uri": "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:SpaceXLaunchTracker"
+      }
+    }
+  }
+}

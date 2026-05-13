@@ -1,0 +1,98 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SpaceX Launch Tracker - Alexa Skill with scheduled notifications
+
+Parameters:
+  AlexaClientId:
+    Type: String
+    Description: Alexa Skill Client ID (from Alexa Developer Console)
+    NoEcho: true
+  AlexaClientSecret:
+    Type: String
+    Description: Alexa Skill Client Secret (from Alexa Developer Console)
+    NoEcho: true
+  AlexaSkillId:
+    Type: String
+    Description: Your Alexa Skill ID (amzn1.ask.skill.xxx)
+  DefaultNotifyMinutes:
+    Type: Number
+    Default: 60
+    Description: Default notification lead time in minutes
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: nodejs18.x
+    MemorySize: 256
+    Environment:
+      Variables:
+        LAUNCHES_TABLE: !Ref LaunchesTable
+        USER_PREFS_TABLE: !Ref UserPrefsTable
+        ALEXA_CLIENT_ID: !Ref AlexaClientId
+        ALEXA_CLIENT_SECRET: !Ref AlexaClientSecret
+        DEFAULT_NOTIFY_MINUTES: !Ref DefaultNotifyMinutes
+
+Resources:
+  # ── Lambda Function ──────────────────────────────────────────────────────
+  AlexaSkillFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: SpaceXLaunchTracker
+      Handler: lambda/index.handler
+      CodeUri: .
+      Description: Handles Alexa Skill requests and scheduled launch checks
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LaunchesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UserPrefsTable
+      Events:
+        AlexaTrigger:
+          Type: AlexaSkill
+          Properties:
+            SkillId: !Ref AlexaSkillId
+        ScheduledCheck:
+          Type: Schedule
+          Properties:
+            Schedule: rate(15 minutes)
+            Description: Check for upcoming launches and send notifications
+            Enabled: true
+
+  # ── DynamoDB Tables ──────────────────────────────────────────────────────
+  LaunchesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SpaceXLaunches
+      AttributeDefinitions:
+        - AttributeName: launchId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: launchId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  UserPrefsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SpaceXUserPrefs
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+Outputs:
+  AlexaSkillFunctionArn:
+    Description: Lambda function ARN for the Alexa Skill endpoint
+    Value: !GetAtt AlexaSkillFunction.Arn
+  LaunchesTableName:
+    Description: DynamoDB table for cached launches
+    Value: !Ref LaunchesTable
+  UserPrefsTableName:
+    Description: DynamoDB table for user preferences
+    Value: !Ref UserPrefsTable

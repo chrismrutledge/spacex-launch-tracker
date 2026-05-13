@@ -1,0 +1,7 @@
+node_modules/
+.aws-sam/
+.env
+*.zip
+dist/
+coverage/
+.ask/

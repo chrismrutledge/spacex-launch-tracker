@@ -1,0 +1,11 @@
+{
+  "version": "0",
+  "id": "test-scheduled-event",
+  "detail-type": "Scheduled Event",
+  "source": "aws.events",
+  "account": "123456789012",
+  "time": "2026-05-13T12:00:00Z",
+  "region": "us-east-1",
+  "resources": ["arn:aws:events:us-east-1:123456789012:rule/spacex-launch-check"],
+  "detail": {}
+}
