@@ -5,9 +5,9 @@
         "en-US": {
           "summary": "Track SpaceX launches and get notifications before liftoff",
           "examplePhrases": [
-            "Alexa, open launch tracker",
-            "Alexa, ask launch tracker what is the next launch",
-            "Alexa, ask launch tracker to set notifications for one hour before"
+            "Alexa, open SpaceX Tracker",
+            "Alexa, ask SpaceX Tracker what is the next launch",
+            "Alexa, ask SpaceX Tracker to set notifications for one hour before"
           ],
           "keywords": [
             "spacex",
@@ -19,7 +19,7 @@
             "notification",
             "tracker"
           ],
-          "name": "Launch Tracker",
+          "name": "SpaceX Launch Tracker",
           "description": "Stay up to date with SpaceX launches! Ask about the next launch, view the full schedule, and set configurable notifications on your Echo devices to alert you before each launch. Data sourced from Launch Library 2 and spacex.com."
         }
       },

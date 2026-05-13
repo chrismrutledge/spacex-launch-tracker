@@ -1,7 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "launch tracker",
+      "invocationName": "spacex tracker",
       "intents": [
         {
           "name": "NextLaunchIntent",
