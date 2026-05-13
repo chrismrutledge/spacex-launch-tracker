@@ -5,9 +5,9 @@
         "en-US": {
           "summary": "Track SpaceX launches and get notifications before liftoff",
           "examplePhrases": [
-            "Alexa, open SpaceX Tracker",
-            "Alexa, ask SpaceX Tracker what is the next launch",
-            "Alexa, ask SpaceX Tracker to set notifications for one hour before"
+            "Alexa, open launch tracker",
+            "Alexa, ask launch tracker what is the next launch",
+            "Alexa, ask launch tracker to set notifications for one hour before"
           ],
           "keywords": [
             "spacex",
