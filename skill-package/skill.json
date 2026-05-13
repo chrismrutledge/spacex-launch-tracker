@@ -19,7 +19,7 @@
             "notification",
             "tracker"
           ],
-          "name": "SpaceX Launch Tracker",
+          "name": "Launch Tracker",
           "description": "Stay up to date with SpaceX launches! Ask about the next launch, view the full schedule, and set configurable notifications on your Echo devices to alert you before each launch. Data sourced from Launch Library 2 and spacex.com."
         }
       },
